@@ -1,0 +1,26 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-status
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/GoneBhavana/order-status-gitops.git
+    targetRevision: main
+    path: helm/order-status-api
+    helm:
+      releaseName: order-status
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: order-status
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
